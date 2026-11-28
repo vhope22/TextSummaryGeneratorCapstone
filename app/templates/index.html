@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Summarize plain-text documents and compare them with the original.">
+    <title>Text Summary Generator</title>
+    <link rel="stylesheet" href="../static/css/styles.css">
+    <script src="../static/js/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <h1>Text Summary Generator</h1>
+      <p>Drag and drop a .txt file, upload one, or paste text. See the original and a shorter version side by side.</p>
+      <p class="helper">Plain text only. .txt files up to 1 MB.</p>
+    </header>
+
+    <main>
+      <section aria-labelledby="input-heading" class="input-section">
+        <h2 id="input-heading" class="section-title">Add your text</h2>
+        <div id="dropzone" class="dropzone" role="region" aria-label="File drop area">
+          <p>Drop a .txt file here</p>
+          <p class="helper">or choose one below</p>
+        </div>
+        <div class="file-controls">
+          <input id="file-input" type="file" accept=".txt,text/plain" aria-describedby="file-details">
+          <label class="file-button" for="file-input">Choose .txt file</label>
+          <p id="file-details" class="helper" aria-live="polite">No file selected.</p>
+        </div>
+        <form id="paste-form" novalidate>
+          <label for="paste-input">Or paste text</label>
+          <textarea id="paste-input" name="text" maxlength="1048576" autocomplete="off" placeholder="Paste or type at least 20 characters…"></textarea>
+          <p class="helper">At least 20 characters. Your text is sent to Groq to generate the summary.</p>
+          <button id="submit-button" type="submit">Summarize text</button>
+        </form>
+        <p id="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section aria-labelledby="comparison-heading" class="comparison-section">
+        <h2 id="comparison-heading" class="section-title">Compare</h2>
+        <div class="comparison-grid">
+          <article aria-labelledby="original-heading">
+            <h3 id="original-heading">Original</h3>
+            <div id="original" tabindex="0" aria-label="Original text"></div>
+          </article>
+          <article aria-labelledby="summary-heading">
+            <h3 id="summary-heading">Summary</h3>
+            <div id="summary" tabindex="0" aria-label="Summarized text"></div>
+            <p id="stats" class="stats"></p>
+          </article>
+        </div>
+        <div class="result-actions">
+          <button type="button" id="copy-summary" disabled>Copy summary</button>
+          <button type="button" id="start-over">Start over</button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
